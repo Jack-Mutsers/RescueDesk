@@ -1,0 +1,23 @@
+{
+  // RescueDesk's pipeline, run by GitDesk on a developer PC instead of GitHub Actions.
+  // A pull request's "Run checks locally" runs "test" (builds the installer; needs the .NET 10 SDK and Inno Setup 6)
+  // and reports it as the required "build" check. After a merge into main, "release" builds the next v1.0.n and
+  // publishes it with the installer. For a new minor/major line, raise versionPrefix (e.g. "1.1").
+  "check": "build",
+  "versionPrefix": "1.0",
+  "tagPrefix": "v",
+  "test": {
+    "run": "./build-installer.ps1 -Version {version}",
+    "timeoutMinutes": 30
+  },
+  "release": {
+    "branch": "main",
+    "run": "./build-installer.ps1 -Version {version}",
+    "timeoutMinutes": 30,
+    "title": "RescueDesk v{version}",
+    "notes": "**Install:** download `RescueDesk-Setup-{version}.exe`.\nBuilt on a developer PC with GitDesk.",
+    "assets": [
+      "dist/RescueDesk-Setup-{version}.exe"
+    ]
+  }
+}

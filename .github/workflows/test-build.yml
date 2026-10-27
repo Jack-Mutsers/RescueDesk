@@ -1,13 +1,9 @@
-# Builds a test installer for every push to develop and every pull request into main.
-# The installer is attached to the workflow run as an artifact (not a release), so it
-# can be tested before anything is merged into main and released to users.
+# Test builds run on a developer PC with GitDesk, not here: .gitdesk/pipeline.json says how. A pull request's
+# "Run checks locally" builds the installer and reports the required "build" check. This workflow is only a manual
+# fallback that attaches a test installer to the run.
 name: Test build
 
 on:
-  push:
-    branches: [develop]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
