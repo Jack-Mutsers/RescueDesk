@@ -39,7 +39,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        _view = (ListCollectionView)CollectionViewSource.GetDefaultView(_results);
+        Title = $"RescueDesk {AppVersion.Display}";
+        _view =(ListCollectionView)CollectionViewSource.GetDefaultView(_results);
         _view.Filter = Matches;
         ResultsGrid.ItemsSource = _view;
         TypeList.ItemsSource = _types;
