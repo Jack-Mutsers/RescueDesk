@@ -1,12 +1,10 @@
-# Builds the Windows installer on every push to main and publishes it as a GitHub release.
-# Versions come from git tags: the first release is v1.0.0, every later push bumps the
-# last number (v1.0.1, v1.0.2, ...). To start a new minor/major line, push a tag like
-# v1.1.0 or v2.0.0 yourself; the next push continues from there.
+# Releases run on a developer PC with GitDesk, not here: .gitdesk/pipeline.json says how. After a merge into main
+# GitDesk builds the installer and publishes it as a GitHub release. This workflow is only a manual fallback.
+# Versions come from git tags: the first release is v1.0.0, every later release bumps the last number (v1.0.1,
+# v1.0.2, ...). To start a new minor/major line, change versionPrefix in .gitdesk/pipeline.json.
 name: Build and release
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

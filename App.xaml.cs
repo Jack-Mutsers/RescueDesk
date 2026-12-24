@@ -17,6 +17,7 @@ public partial class App : Application
         FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
         Theme.Start(this);
+        WordSelection.Register();
         base.OnStartup(e);
     }
 }
