@@ -82,7 +82,8 @@ public sealed unsafe class RawDevice : IDisposable
                 long alignedStart = pos - pos % SectorSize;
                 int skip = (int)(pos - alignedStart);
                 int want = Math.Min(BounceSize, RoundUp(skip + dest.Length - done));
-                want = (int)Math.Min(want, RoundUp((int)Math.Min(int.MaxValue, Length - alignedStart)));
+                long avail = Length - alignedStart;           // bytes left on the device (always > 0 here)
+                if (avail < want) want = RoundUp((int)avail);  // last read near the end: avail < want <= BounceSize, so the cast is safe
                 var buf = new Span<byte>(_bounce, want);
                 ReadAlignedSafe(alignedStart, buf);
                 int n = Math.Min(want - skip, dest.Length - done);
